@@ -1,0 +1,24 @@
+from ast import MatchSingleton
+# Import necessary libraries
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler  # Corrected import
+from sklearn.ensemble import RandomForestClassifier  # Corrected import
+from sklearn.svm import SVC  # Corrected import
+from sklearn.linear_model import LinearRegression  # Corrected import
+from sklearn.metrics import mean_absolute_error, r2_score
+import matplotlib.pyplot as plt
+# Load the dataset (Now using 'air_quality.csv')
+from google.colab import drive
+drive.mount("/content/drive",force_remount=True)
+data = pd.read_csv("/content/drive/MyDrive/AirQuality.csv")
+
+
+# Inspect the dataset
+print(data.head())
+
+data.head()
+print("\nMissing Values:\n")
+print(data.isnull().sum())
+data.info()
